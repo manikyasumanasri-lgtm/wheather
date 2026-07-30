@@ -1,0 +1,13 @@
+Flask==2.2.5
+Flask-Cors==3.0.10
+pandas
+numpy
+requests
+sqlalchemy
+apscheduler
+google-generativeai
+python-dotenv
+jinja2
+passlib[bcrypt]
+bcrypt
+PyJWT

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Climate Narrator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="top-bar">
+            <h2 style="margin:0;">Climate Impact Narrator</h2>
+            <button class="btn" style="width:auto; padding: 8px 15px;" onclick="logout()">Disconnect</button>
+        </div>
+
+        <div class="search-bar">
+            <div style="display: flex; gap: 10px; width: 100%;">
+                <input type="text" id="loc" placeholder="Location (e.g. Paris)" style="flex: 1;">
+                <button type="button" onclick="useCurrentLocation()" style="width: auto; padding: 0 15px;" title="Use Live Location">📍</button>
+                <button type="button" onclick="generateNarrative()" style="width: auto; padding: 0 15px;">Submit</button>
+            </div>
+        </div>
+
+        <div id="results" style="display:none; width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="anti-gravity-grid">
+                <div class="floating-card">
+                    <div class="card-title">Temperature</div>
+                    <div class="card-value" id="val-temp">--</div>
+                </div>
+                <div class="floating-card">
+                    <div class="card-title">Precipitation</div>
+                    <div class="card-value" id="val-precip">--</div>
+                </div>
+                <div class="floating-card">
+                    <div class="card-title">Humidity</div>
+                    <div class="card-value" id="val-humid">--</div>
+                </div>
+                <div class="floating-card">
+                    <div class="card-title">AQI Proxy</div>
+                    <div class="card-value" id="val-aqi">--</div>
+                </div>
+                <div class="floating-card" id="risk-card">
+                    <div class="card-title">Risk Level</div>
+                    <div class="card-value" id="val-risk">--</div>
+                </div>
+            </div>
+
+            <div class="narrative-section">
+                <h3>System Analysis Narrative</h3>
+                <div class="narrative-text" id="narrative-out">Waiting for telemetry...</div>
+                <div class="alert-box" id="alert-box"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
